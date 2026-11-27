@@ -1,0 +1,126 @@
+<!-- ============================================================
+  Capital Estates · Client portal sign-up  →  GoHighLevel
+  Paste this whole block into any HTML / Custom Code element
+  (GHL funnel or website "Custom JS/HTML", or a plain web page).
+
+  What it does
+  1. Collects first name, last name, email, mobile phone, what
+     they're working on, existing file, preferred language and
+     optional SMS consent.
+  2. Sends it to your GHL Inbound Webhook with
+     formType = "clientPortalSignup".
+  3. Shows a confirmation with a link to the client portal.
+
+  GHL side: Automation → Workflows → trigger "Inbound Webhook"
+  (same URL as below) → filter formType is clientPortalSignup →
+  Create/Update Contact → add tag "client-portal" →
+  Communities: Grant Group Access → group "Clients".
+============================================================ -->
+<div id="ce-client-signup">
+<style>
+#ce-client-signup{--navy:#04152F;--gold:#D0A466;--ink:#0b1424;--muted:#4f5b6e;--line:#d5dbe5;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);max-width:640px;margin:0 auto}
+#ce-client-signup *{box-sizing:border-box}
+#ce-client-signup .card{background:#fff;border:1px solid #E1E5EC;border-radius:16px;padding:24px}
+#ce-client-signup h2{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#ce-client-signup .sub{margin:0 0 20px;color:var(--muted);font-size:15px;line-height:1.5}
+#ce-client-signup .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ce-client-signup .full{grid-column:1/-1}
+#ce-client-signup label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+#ce-client-signup input,#ce-client-signup select{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+#ce-client-signup input:focus,#ce-client-signup select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+#ce-client-signup .err{display:none;color:#b3261e;font-size:13px;margin-top:4px}
+#ce-client-signup .bad input,#ce-client-signup .bad select{border-color:#b3261e}
+#ce-client-signup .bad .err{display:block}
+#ce-client-signup .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.45;font-weight:400}
+#ce-client-signup .consent input{width:18px;height:18px;flex:none;margin-top:2px}
+#ce-client-signup button{width:100%;height:50px;margin-top:18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#ce-client-signup button[disabled]{opacity:.6;cursor:wait}
+#ce-client-signup .note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+#ce-client-signup .msg{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5}
+#ce-client-signup .msg.ok{display:block;background:#E8F5EE;color:#0f5132}
+#ce-client-signup .msg.no{display:block;background:#FDECEA;color:#8a1c14}
+#ce-client-signup .done{display:none;text-align:center}
+#ce-client-signup .done a{display:inline-block;margin-top:14px;padding:13px 22px;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:600;text-decoration:none}
+@media(max-width:560px){#ce-client-signup .grid{grid-template-columns:1fr}}
+</style>
+
+<div class="card">
+ <form novalidate>
+  <h2>Create your client portal account</h2>
+  <p class="sub">Tell us who you are and what you're working on. We'll verify your details and email your secure portal invitation within one business day.</p>
+  <div class="grid">
+   <div><label for="cs-fn">First name</label><input id="cs-fn" name="firstName" autocomplete="given-name" required><div class="err">Required.</div></div>
+   <div><label for="cs-ln">Last name</label><input id="cs-ln" name="lastName" autocomplete="family-name" required><div class="err">Required.</div></div>
+   <div><label for="cs-em">Email</label><input id="cs-em" name="email" type="email" autocomplete="email" required><div class="err">Enter a valid email.</div></div>
+   <div><label for="cs-ph">Mobile phone</label><input id="cs-ph" name="phone" type="tel" autocomplete="tel" required><div class="err">Enter a 10-digit phone number.</div></div>
+   <div class="full"><label for="cs-goal">What are you working on?</label>
+    <select id="cs-goal" name="workingOn"><option>Buying a home</option><option>Selling a home</option><option>Refinancing</option><option>Investor financing</option><option>Renovation</option><option>Something else</option></select></div>
+   <div><label for="cs-file">Do you already have a loan or file with us?</label>
+    <select id="cs-file" name="existingFile"><option>No</option><option>Yes</option><option>Not sure</option></select></div>
+   <div><label for="cs-lang">Preferred language</label><input id="cs-lang" name="preferredLanguage"></div>
+   <label class="consent full"><input type="checkbox" name="smsConsent" value="Yes">Optional: Capital Estates may text me about this request, including automated texts. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</label>
+  </div>
+  <button type="submit">Request my portal invite</button>
+  <p class="note">Please don't include Social Security numbers or account numbers in this form. Already have an account? <a href="https://vrxuxctgwrynm26ulvr8.app.clientclub.net/" target="_top">Client sign in</a></p>
+  <div class="msg" role="status" aria-live="polite"></div>
+ </form>
+ <div class="done" role="status">
+  <h2>Thanks! You're on the list.</h2>
+  <p class="sub">We received your request and will email your portal invitation within one business day. Check your inbox (and spam folder) for a message from Capital Estates.</p>
+  <a href="https://vrxuxctgwrynm26ulvr8.app.clientclub.net/" target="_top">Go to the client portal</a>
+ </div>
+</div>
+
+<script>
+(function () {
+  /* ---- settings ---- */
+  var WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/vrxUXCtGWrYnm26UlvR8/webhook-trigger/3RQr82BocwCiSjayjmwx";
+  var FORM_TYPE   = "clientPortalSignup";
+
+  var root = document.getElementById("ce-client-signup");
+  var form = root.querySelector("form"), msg = root.querySelector(".msg"), btn = form.querySelector("button");
+
+  // Pre-fill from a form the visitor already sent on capitalestates.org (same browser tab)
+  try { var pf = JSON.parse(sessionStorage.getItem("ce-prefill") || "null");
+    if (pf) { [["cs-fn", pf.fn], ["cs-ln", pf.ln], ["cs-em", pf.em], ["cs-ph", pf.ph]].forEach(function (x) { var el = document.getElementById(x[0]); if (el && x[1] && !el.value) el.value = x[1]; }); }
+  } catch (e) {}
+
+  function valid() {
+    var ok = true;
+    form.querySelectorAll("[required]").forEach(function (el) {
+      var v = el.value.trim(), bad = !v;
+      if (el.type === "email") bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (el.type === "tel") bad = v.replace(/\D/g, "").length < 10;
+      el.parentNode.classList.toggle("bad", bad); if (bad) ok = false;
+    });
+    return ok;
+  }
+
+  async function send(payload) {
+    try {
+      var r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (r.ok) return true;
+    } catch (e) { /* blocked or offline: try the fallback below */ }
+    try { // fallback: a "simple" form post the browser never blocks
+      await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(payload) });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault(); msg.className = "msg";
+    if (!valid()) { msg.className = "msg no"; msg.textContent = "Please complete the highlighted fields."; return; }
+    var d = {}; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
+    d.smsConsent = d.smsConsent ? "Yes" : "No";
+    d.formType = FORM_TYPE; d.portal = "client"; d.name = d.firstName + " " + d.lastName;
+    d.page = location.href; d.submittedAt = new Date().toISOString();
+    d.summary = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n");
+    btn.disabled = true; btn.textContent = "Sending…";
+    var ok = await send(d);
+    btn.disabled = false; btn.textContent = "Request my portal invite";
+    if (!ok) { msg.className = "msg no"; msg.textContent = "We couldn't send your request. Please try again, or call Customer Care at (571) 582-5005."; return; }
+    form.style.display = "none"; root.querySelector(".done").style.display = "block";
+  });
+})();
+</script>
+</div>

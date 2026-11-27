@@ -1,0 +1,23 @@
+# Old GoDaddy URLs -> new pages (301 = permanent)
+/renovation-%26-remodeling  /renovation-remodeling  301
+/renovation-&-remodeling  /renovation-remodeling  301
+/resources-%26-guides  /resources-guides  301
+/resources-&-guides  /resources-guides  301
+/m/bookings  /book  301
+/quick-apply  /get-pre-approved  301
+/m/create-account  /contact  301
+/m/account  /client-portal  301
+/capital-concierge%E2%84%A2  /contact  301
+/capital-concierge™  /contact  301
+/partner-with-us  /agent-signup  301
+/join-our-team  /client-portal#agents  301
+/faq  /resources-guides  301
+/blog  /resources-guides  301
+/about-us  /contact  301
+/testimonials  /  301
+/professional-services  /  301
+/mobile-%26-remote-closings  /contact  301
+/mobile-&-remote-closings  /contact  301
+/en-espa%C3%B1ol  /  301
+/en-español  /  301
+/index.html  /  301

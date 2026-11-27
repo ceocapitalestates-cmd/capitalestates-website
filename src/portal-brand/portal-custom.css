@@ -1,0 +1,72 @@
+/* ==========================================================
+   Capital Estates · GHL Client Portal theme
+   Paste into: Sites → Client Portal → Settings → Branding →
+   Advanced → Custom CSS
+   Matches the CORE / OpsHub mockup: navy bar, gold accents,
+   white cards with thin borders, Montserrat + Inter.
+   ========================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap");
+
+:root{
+  --ce-navy:#04152F; --ce-navy-2:#0d2a55; --ce-gold:#D0A466; --ce-gold-ink:#7A5A1F;
+  --ce-ink:#0b1424; --ce-muted:#4f5b6e; --ce-line:#E1E5EC; --ce-alt:#F4F6FA; --ce-ok:#178A52;
+}
+
+/* Type */
+body, button, input, select, textarea{font-family:Inter, system-ui, -apple-system, "Segoe UI", sans-serif !important; color:var(--ce-ink)}
+h1, h2, h3, [class*="title" i], [class*="heading" i]{font-family:Montserrat, Inter, sans-serif !important; letter-spacing:-.01em}
+
+/* Page background like the mockup */
+body{background:var(--ce-alt) !important}
+
+/* Top app bar → navy */
+header, [class*="topbar" i], [class*="top-bar" i], [class*="navbar" i], [class*="app-header" i]{
+  background:var(--ce-navy) !important; color:#fff !important; border-bottom:0 !important}
+header a, header button, header span, header p,
+[class*="topbar" i] *, [class*="navbar" i] *{color:#fff !important}
+
+/* Side menu → white with gold edge on the active item */
+aside, nav[class*="side" i], [class*="sidebar" i], [class*="side-nav" i]{
+  background:#fff !important; border-right:1px solid var(--ce-line) !important}
+aside a, [class*="sidebar" i] a{color:var(--ce-muted) !important; border-radius:8px !important}
+aside a:hover, [class*="sidebar" i] a:hover{background:var(--ce-alt) !important; color:var(--ce-ink) !important}
+aside a[aria-current], aside a.active, aside .router-link-active,
+[class*="sidebar" i] a[aria-current], [class*="sidebar" i] .active, [class*="sidebar" i] .router-link-active{
+  background:var(--ce-alt) !important; color:var(--ce-ink) !important; font-weight:600 !important;
+  box-shadow:inset 3px 0 0 var(--ce-gold) !important}
+
+/* Cards / tiles → white, thin border, 12px radius */
+[class*="card" i], [class*="tile" i], [class*="panel" i], [class*="widget" i]{
+  background:#fff !important; border:1px solid var(--ce-line) !important; border-radius:12px !important;
+  box-shadow:none !important}
+
+/* Buttons: primary navy, secondary outline */
+button[type="submit"], .btn-primary, [class*="btn-primary" i], [class*="button--primary" i], [class*="primary-btn" i]{
+  background:var(--ce-navy) !important; border-color:var(--ce-navy) !important; color:#fff !important;
+  border-radius:10px !important; font-weight:600 !important; min-height:44px}
+button[type="submit"]:hover, .btn-primary:hover, [class*="btn-primary" i]:hover{background:var(--ce-navy-2) !important}
+[class*="btn-secondary" i], [class*="button--secondary" i], [class*="outline" i]{
+  border-color:var(--ce-navy) !important; color:var(--ce-navy) !important; border-radius:10px !important}
+
+/* Links and focus */
+a{color:var(--ce-gold-ink)}
+a:hover{color:var(--ce-navy)}
+input:focus, select:focus, textarea:focus{outline:2px solid var(--ce-gold) !important; outline-offset:1px; border-color:var(--ce-gold) !important}
+input, select, textarea{border-radius:10px !important; border-color:#c9d0dc !important}
+
+/* Status tags like "On track" / "2 open" */
+[class*="badge" i], [class*="tag" i], [class*="chip" i], [class*="pill" i]{border-radius:99px !important; font-weight:600 !important}
+
+/* Login page: navy background behind the sign-in card */
+[class*="login" i], [class*="signin" i], [class*="sign-in" i], [class*="auth" i]{background-color:var(--ce-navy)}
+
+/* Quick-actions strip added by the Custom JS */
+#ce-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px auto;max-width:1180px;padding:0 16px;font-family:Inter,sans-serif}
+#ce-quick a{display:flex;flex-direction:column;gap:4px;background:#fff;border:1px solid var(--ce-line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ce-ink) !important}
+#ce-quick a:hover{border-color:var(--ce-gold);box-shadow:0 0 0 3px rgba(208,164,102,.2)}
+#ce-quick b{font-weight:600;font-size:15px}
+#ce-quick small{color:var(--ce-muted);font-size:13px}
+#ce-quick a.ce-primary{background:var(--ce-navy);border-color:var(--ce-navy);color:#fff !important}
+#ce-quick a.ce-primary small{color:#c3cbdb}
+#ce-quick a.ce-primary b{color:var(--ce-gold)}
+@media(max-width:760px){#ce-quick{grid-template-columns:repeat(2,minmax(0,1fr))}}

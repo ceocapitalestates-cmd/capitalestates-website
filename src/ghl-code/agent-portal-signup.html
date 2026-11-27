@@ -1,0 +1,128 @@
+<!-- ============================================================
+  Capital Estates · Agent portal sign-up  →  GoHighLevel
+  Paste this whole block into any HTML / Custom Code element
+  (GHL funnel or website "Custom JS/HTML", or a plain web page).
+
+  What it does
+  1. Collects first name, last name, email, mobile phone,
+     brokerage, license number, licensed states, yearly
+     transactions, how they heard about you and optional SMS consent.
+  2. Sends it to your GHL Inbound Webhook with
+     formType = "agentPortalSignup".
+  3. Shows a confirmation with a link to the client portal.
+
+  GHL side: Automation → Workflows → trigger "Inbound Webhook"
+  (same URL as below) → filter formType is agentPortalSignup →
+  Create/Update Contact → add tag "agent-applicant" →
+  Internal notification / task: verify license & brokerage →
+  (after approval) Communities: Grant Group Access → group "Agents".
+============================================================ -->
+<div id="ce-agent-signup">
+<style>
+#ce-agent-signup{--navy:#04152F;--gold:#D0A466;--ink:#0b1424;--muted:#4f5b6e;--line:#d5dbe5;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);max-width:640px;margin:0 auto}
+#ce-agent-signup *{box-sizing:border-box}
+#ce-agent-signup .card{background:#fff;border:1px solid #E1E5EC;border-radius:16px;padding:24px}
+#ce-agent-signup h2{margin:0 0 6px;font-size:24px;color:var(--navy)}
+#ce-agent-signup .sub{margin:0 0 20px;color:var(--muted);font-size:15px;line-height:1.5}
+#ce-agent-signup .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ce-agent-signup .full{grid-column:1/-1}
+#ce-agent-signup label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+#ce-agent-signup input,#ce-agent-signup select{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+#ce-agent-signup input:focus,#ce-agent-signup select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+#ce-agent-signup .err{display:none;color:#b3261e;font-size:13px;margin-top:4px}
+#ce-agent-signup .bad input,#ce-agent-signup .bad select{border-color:#b3261e}
+#ce-agent-signup .bad .err{display:block}
+#ce-agent-signup .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.45;font-weight:400}
+#ce-agent-signup .consent input{width:18px;height:18px;flex:none;margin-top:2px}
+#ce-agent-signup button{width:100%;height:50px;margin-top:18px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#ce-agent-signup button[disabled]{opacity:.6;cursor:wait}
+#ce-agent-signup .note{font-size:12px;color:var(--muted);margin:12px 0 0;line-height:1.5}
+#ce-agent-signup .msg{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5}
+#ce-agent-signup .msg.ok{display:block;background:#E8F5EE;color:#0f5132}
+#ce-agent-signup .msg.no{display:block;background:#FDECEA;color:#8a1c14}
+#ce-agent-signup .done{display:none;text-align:center}
+#ce-agent-signup .done a{display:inline-block;margin-top:14px;padding:13px 22px;border-radius:10px;background:var(--gold);color:var(--navy);font-weight:600;text-decoration:none}
+@media(max-width:560px){#ce-agent-signup .grid{grid-template-columns:1fr}}
+</style>
+
+<div class="card">
+ <form novalidate>
+  <h2>Join the Capital Estates agent portal</h2>
+  <p class="sub">For real estate agents and referral partners. Tell us about your business and we'll set up your portal access, usually within one business day.</p>
+  <div class="grid">
+   <div><label for="as-fn">First name</label><input id="as-fn" name="firstName" autocomplete="given-name" required><div class="err">Required.</div></div>
+   <div><label for="as-ln">Last name</label><input id="as-ln" name="lastName" autocomplete="family-name" required><div class="err">Required.</div></div>
+   <div><label for="as-em">Email</label><input id="as-em" name="email" type="email" autocomplete="email" required><div class="err">Enter a valid email.</div></div>
+   <div><label for="as-ph">Mobile phone</label><input id="as-ph" name="phone" type="tel" autocomplete="tel" required><div class="err">Enter a 10-digit phone number.</div></div>
+   <div><label for="as-brk">Brokerage</label><input id="as-brk" name="brokerage" autocomplete="organization" required><div class="err">Required.</div></div>
+   <div><label for="as-lic">Real estate license number</label><input id="as-lic" name="licenseNumber" required><div class="err">Required.</div></div>
+   <div><label for="as-st">States where you're licensed</label><input id="as-st" name="licensedStates" placeholder="VA, DC, MD"></div>
+   <div><label for="as-vol">Transactions per year</label><select id="as-vol" name="transactionsPerYear"><option>1–5</option><option>6–15</option><option>16–30</option><option>31+</option></select></div>
+   <div class="full"><label for="as-src">How did you hear about us? (optional)</label><input id="as-src" name="referralSource"></div>
+   <label class="consent full"><input type="checkbox" name="smsConsent" value="Yes">Optional: Capital Estates may text me about this request, including automated texts. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase.</label>
+  </div>
+  <button type="submit">Request agent access</button>
+  <p class="note">Please don't include Social Security numbers or account numbers in this form. Already a partner? <a href="https://vrxuxctgwrynm26ulvr8.app.clientclub.net/" target="_top">Agent sign in</a></p>
+  <p class="note">Capital Estates does not pay or accept fees, kickbacks or anything of value for referrals of mortgage or other settlement services, consistent with RESPA. Portal access is provided to coordinate shared clients.</p>
+  <div class="msg" role="status" aria-live="polite"></div>
+ </form>
+ <div class="done" role="status">
+  <h2>Thanks! You're on the list.</h2>
+  <p class="sub">We received your request. Once we confirm your license and brokerage, we'll email your agent portal invitation, usually within one business day. Check your inbox (and spam folder) for a message from Capital Estates.</p>
+  <a href="https://vrxuxctgwrynm26ulvr8.app.clientclub.net/" target="_top">Go to the agent portal</a>
+ </div>
+</div>
+
+<script>
+(function () {
+  /* ---- settings ---- */
+  var WEBHOOK_URL = "https://services.leadconnectorhq.com/hooks/vrxUXCtGWrYnm26UlvR8/webhook-trigger/3RQr82BocwCiSjayjmwx";
+  var FORM_TYPE   = "clientPortalSignup";
+
+  var root = document.getElementById("ce-agent-signup");
+  var form = root.querySelector("form"), msg = root.querySelector(".msg"), btn = form.querySelector("button");
+
+  // Pre-fill from a form the visitor already sent on capitalestates.org (same browser tab)
+  try { var pf = JSON.parse(sessionStorage.getItem("ce-prefill") || "null");
+    if (pf) { [["as-fn", pf.fn], ["as-ln", pf.ln], ["as-em", pf.em], ["as-ph", pf.ph]].forEach(function (x) { var el = document.getElementById(x[0]); if (el && x[1] && !el.value) el.value = x[1]; }); }
+  } catch (e) {}
+
+  function valid() {
+    var ok = true;
+    form.querySelectorAll("[required]").forEach(function (el) {
+      var v = el.value.trim(), bad = !v;
+      if (el.type === "email") bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      if (el.type === "tel") bad = v.replace(/\D/g, "").length < 10;
+      el.parentNode.classList.toggle("bad", bad); if (bad) ok = false;
+    });
+    return ok;
+  }
+
+  async function send(payload) {
+    try {
+      var r = await fetch(WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+      if (r.ok) return true;
+    } catch (e) { /* blocked or offline: try the fallback below */ }
+    try { // fallback: a "simple" form post the browser never blocks
+      await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(payload) });
+      return true;
+    } catch (e) { return false; }
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault(); msg.className = "msg";
+    if (!valid()) { msg.className = "msg no"; msg.textContent = "Please complete the highlighted fields."; return; }
+    var d = {}; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
+    d.smsConsent = d.smsConsent ? "Yes" : "No";
+    d.formType = FORM_TYPE; d.portal = "agent"; d.name = d.firstName + " " + d.lastName;
+    d.page = location.href; d.submittedAt = new Date().toISOString();
+    d.summary = Object.keys(d).map(function (k) { return k + ": " + d[k]; }).join("\n");
+    btn.disabled = true; btn.textContent = "Sending…";
+    var ok = await send(d);
+    btn.disabled = false; btn.textContent = "Request agent access";
+    if (!ok) { msg.className = "msg no"; msg.textContent = "We couldn't send your request. Please try again, or call Customer Care at (571) 582-5005."; return; }
+    form.style.display = "none"; root.querySelector(".done").style.display = "block";
+  });
+})();
+</script>
+</div>

@@ -1,0 +1,7 @@
+{
+  "name": "capitalestates-website",
+  "private": true,
+  "type": "module",
+  "description": "capitalestates.org static site + client/agent portal functions (Netlify)",
+  "dependencies": { "@netlify/blobs": "^8.1.0" }
+}
