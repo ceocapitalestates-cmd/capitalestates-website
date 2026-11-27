@@ -28,9 +28,8 @@ export default handle(async (req) => {
   if (!allowed) return json(SAME);
 
   const code = code6();
-  await store.setJSON(hash(email), { code: hash(code + email), contactId: contact.id, role: isAgent ? "agent" : "client", exp: Date.now() + 10 * 60e3, tries: 0, sentAt: Date.now() });
-
   const first = contact.firstName || contact.firstNameRaw || "there";
+  // Send first; only remember the code if the email actually went out (so a retry sends a new one).
   await ghl("/conversations/messages", { method: "POST", body: {
     type: "Email", contactId: contact.id,
     subject: `Your Capital Estates sign-in code: ${code}`,
@@ -41,6 +40,7 @@ export default handle(async (req) => {
       <p>It expires in 10 minutes. If you didn't request it, you can ignore this email.</p>
       <p style="color:#4f5b6e;font-size:12px">Capital Estates · 8609 Westwood Center Dr, Suite 110, Vienna, VA 22182 · (571) 582-5005</p></div>`
   }});
+  await store.setJSON(hash(email), { code: hash(code + email), contactId: contact.id, role: isAgent ? "agent" : "client", exp: Date.now() + 10 * 60e3, tries: 0, sentAt: Date.now() });
   await addNote(contact.id, `Portal: sign-in code requested (${isAgent ? "agent" : "client"}).`);
   return json(SAME);
 });
