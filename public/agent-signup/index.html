@@ -367,8 +367,8 @@ window.ceApply = r => { if (lang !== "en") apply(r || document.body); };
 document.querySelectorAll("[data-lang-sel],[data-lang]").forEach(x => x.addEventListener("change", () => setLang(x.value)));
 setLang(lang);
 
-document.querySelectorAll('[data-link="clientLogin"]').forEach(a => a.href = "https://vrxuxctgwrynm26ulvr8.app.clientclub.net/");
-document.querySelectorAll('[data-link="agentLogin"]').forEach(a => a.href = "https://vrxuxctgwrynm26ulvr8.app.clientclub.net/");
+document.querySelectorAll('[data-link="clientLogin"]').forEach(a => a.href = "/my");
+document.querySelectorAll('[data-link="agentLogin"]').forEach(a => a.href = "/my");
 try { const pf = JSON.parse(sessionStorage.getItem("ce-prefill") || "null");
   if (pf) { const p = document.querySelector("form[data-form$=PortalSignup] [name=firstName]").id.slice(0, 3);
     [["fn", pf.fn], ["ln", pf.ln], ["em", pf.em], ["ph", pf.ph]].forEach(([k, v]) => { const el = document.getElementById(p + k); if (el && v && !el.value) el.value = v; }); }

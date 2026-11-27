@@ -29,7 +29,7 @@ Upload the contents of this folder as it is. The folder layout matches the web a
 2. **United 1 handoff:** after a successful submit, Purchase, Refinance, HELOC and Rental go to `/get-pre-approved/next`, which opens `https://united1mortgage.my1003app.com/register`. Fix-and-flip, Commercial and "Not sure" get a thank-you screen instead. Nobody reaches United 1 without submitting.
 3. **Know when the United 1 application is finished:** ARIVE (the system behind my1003app.com) can send a "Loan Application Submitted in POS" event to Zapier. Zap: ARIVE trigger → LeadConnector *Add/Update Contact* (match by email) + tag `application-submitted`. Zapier credentials come from an ARIVE company admin or an LO on the Pro plan.
 4. **Booking calendar:** the website shows `https://api.leadconnectorhq.com/widget/bookings/capital-estates` (Round Robin).
-5. **Portal accounts:** Sites → Client Portal → Communities, two private groups "Clients" and "Agents". `clientPortalSignup` → *Grant Group Access* (Clients); `agentPortalSignup` → task to verify the license → *Grant Group Access* (Agents). Sign-in buttons open `https://vrxuxctgwrynm26ulvr8.app.clientclub.net/`.
+5. **Portal accounts:** Sites → Client Portal → Communities, two private groups "Clients" and "Agents". `clientPortalSignup` → *Grant Group Access* (Clients); `agentPortalSignup` → task to verify the license → *Grant Group Access* (Agents). Sign-in buttons open the Capital Estates portal at `/my` (CORE for clients, OpsHub for agents), which reads live from GoHighLevel. The GHL Client Portal (portal.capitalestates.org) stays available for communities.
 
 ## Funnel every form into GoHighLevel
 Every form on the site posts to ONE inbound webhook:

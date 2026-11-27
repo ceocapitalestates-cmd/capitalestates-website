@@ -20,7 +20,7 @@ PAGES = {
  'terms-of-services/index.html': SO+'terms-of-services.html',
 }
 D = 'https://capitalestates.org'
-PORTAL_URL = 'https://vrxuxctgwrynm26ulvr8.app.clientclub.net/'  # GoHighLevel Client Portal sign-in
+PORTAL_URL = '/my'  # Capital Estates portal (CORE / OpsHub) powered by GoHighLevel
 MAP = [  # old path -> new path (also used for server redirects)
  ('/renovation-%26-remodeling', '/renovation-remodeling'),
  ('/resources-%26-guides', '/resources-guides'),
