@@ -16,7 +16,8 @@ Static website + client/agent portal, hosted on Netlify.
 - Optional: `PORTAL_PIPELINE_NAME` (default `Mortgage ONLY`), `PORTAL_AGENT_TAG` (default `agent-approved`).
 
 ## How the portal works
-- **Sign in:** `/my` → email → 6-digit code emailed through GoHighLevel (logged in the contact's conversation) → signed, httpOnly session cookie (12 hours). Codes are stored hashed in Netlify Blobs for 10 minutes, 5 tries.
+- **Sign in:** `/my` → email + password → signed, httpOnly session cookie (12 hours). Access is re-checked in GHL at every sign-in. 5 wrong passwords lock the account for 15 minutes.
+- **Create / reset password:** "First time? Create your password" or "Forgot password?" → 6-digit code emailed through GoHighLevel (10 minutes, 5 tries, one per minute) → choose a password. Passwords are stored only as salted scrypt hashes in Netlify Blobs (`portal-users`); codes are stored hashed (`portal-codes`).
 - **Who can sign in:** contacts tagged `client-portal`, contacts with an opportunity in the Mortgage pipeline, and agents tagged `agent-approved`.
 - **Client view** (`/api/me`): opportunity stage → 6-step bar, monetary value → loan amount, opportunity custom fields *Loan Type, Property Address, Target Close Date, Client Tasks*, upcoming appointments, latest message from the team, assigned user.
 - **Agent view:** opportunities in the Mortgage pipeline where *Referring Agent Email* = the agent's email **and** *Share Status With Agent* = Yes. Names shown as first name + last initial.

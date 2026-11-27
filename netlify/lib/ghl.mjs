@@ -93,6 +93,52 @@ export async function findContactByEmail(email) {
   return d.contact || null;
 }
 
+/* ---------- who may use the portal ---------- */
+// Agents: tagged agent-approved. Clients: tagged client-portal, or have a deal in the mortgage pipeline.
+export async function portalAccess(email) {
+  const contact = await findContactByEmail(email);
+  if (!contact) return null;
+  const tags = (contact.tags || []).map((t) => String(t).toLowerCase());
+  if (tags.includes(AGENT_TAG)) return { contact, role: "agent" };
+  if (tags.includes("client-portal")) return { contact, role: "client" };
+  const p = await mortgagePipeline();
+  const o = await ghl("/opportunities/search", { query: { location_id: locationId(), contact_id: contact.id, pipeline_id: p.id, limit: 1 } });
+  return (o.opportunities || []).length ? { contact, role: "client" } : null;
+}
+
+/* ---------- passwords (scrypt, salted; only the hash is stored) ---------- */
+export function passwordProblem(pw) {
+  pw = String(pw || "");
+  if (pw.length < 8) return "Use at least 8 characters.";
+  if (pw.length > 200) return "That password is too long.";
+  if (!/[a-z]/i.test(pw) || !/[0-9]/.test(pw)) return "Use at least one letter and one number.";
+  return "";
+}
+export function hashPassword(pw) {
+  const salt = crypto.randomBytes(16);
+  const h = crypto.scryptSync(String(pw), salt, 64, { N: 16384, r: 8, p: 1 });
+  return `scrypt$${salt.toString("base64")}$${h.toString("base64")}`;
+}
+export function checkPassword(pw, stored) {
+  const [alg, salt, h] = String(stored || "").split("$");
+  if (alg !== "scrypt" || !salt || !h) return false;
+  const want = Buffer.from(h, "base64");
+  const got = crypto.scryptSync(String(pw), Buffer.from(salt, "base64"), want.length, { N: 16384, r: 8, p: 1 });
+  return crypto.timingSafeEqual(got, want);
+}
+
+/* ---------- sign-in tracking in GHL: note, tag and "Last Portal Visit" (if that field exists) ---------- */
+export async function trackSignIn(contactId, role, how) {
+  const when = new Date().toISOString();
+  await addNote(contactId, `Portal: ${how} as ${role} (${when}).`);
+  await addTags(contactId, ["portal-active"]);
+  try {
+    const map = await customFieldMap();
+    const id = map["key:last portal visit"] || map["name:last portal visit"];
+    if (id) await ghl(`/contacts/${contactId}`, { method: "PUT", body: { customFields: [{ id, field_value: when.slice(0, 10) }] } });
+  } catch (e) { console.warn("last visit", e.message); }
+}
+
 export async function addNote(contactId, body) {
   try { await ghl(`/contacts/${contactId}/notes`, { method: "POST", body: { body } }); } catch (e) { console.warn("note failed", e.message); }
 }
