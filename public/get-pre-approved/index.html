@@ -471,9 +471,9 @@ function sync() {
   const url = secureUrl();
   document.querySelectorAll("[data-secure]").forEach(a => { a.href = url || UNITED1_APP_URL || CLIENT_PORTAL + "#clients"; a.hidden = !url; });
   readyBar.hidden = true;
-  // "Continue to the secure application": only after About you (name, email, phone) has been sent to GHL
+  // "Continue to the secure application": shown on every step of the form
   const u1 = document.getElementById("u1Link");
-  if (u1) u1.hidden = !(typeof leadSentFor !== "undefined" && leadSentFor && url && !["goal", "you", "review", "done", "preview"].includes(cur));
+  if (u1) u1.hidden = cur === "done" || cur === "preview";
   summary();
   buildRail();
   setNextLabel();
@@ -703,8 +703,8 @@ document.getElementById("u1Link").addEventListener("click", async (e) => {
   e.preventDefault();
   const a = e.currentTarget; if (a.dataset.busy) return; a.dataset.busy = "1";
   if (!submissionId) submissionId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
-  const d = data(); d.skippedToApplication = "Yes";          // send what they've answered so far, then hand off to United 1
-  try { await Promise.race([ceSend(SUBMIT_URL, d), new Promise((r) => setTimeout(r, 2500))]); } catch (_) {}
+  const d = data(); d.skippedToApplication = "Yes";          // send what they've answered so far (if we know who they are), then hand off to United 1
+  if (d.email || d.phone) { try { await Promise.race([ceSend(SUBMIT_URL, d), new Promise((r) => setTimeout(r, 2500))]); } catch (_) {} }
   try { sessionStorage.setItem("ce-preapp", "1"); } catch (_) {}
   location.href = UNITED1_APP_URL;
 });
