@@ -146,6 +146,41 @@ html.intl h1{line-height:1.25}html.intl h2,html.intl h3{line-height:1.3}
 .lang-note{background:#F6EEDF;color:#4a3a14;font-size:14px;padding:10px max(5vw,20px);text-align:center;max-width:none;margin:0}
 [dir=rtl] p,[dir=rtl] li,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] small,[dir=rtl] label,[dir=rtl] dd{unicode-bidi:plaintext}
 </style>
+<!-- Google Analytics 4 (G-YGJ6NT5D1P). Only page views and event names are sent: never names, emails, phones or loan details. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YGJ6NT5D1P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-YGJ6NT5D1P", {allow_google_signals: false, allow_ad_personalization_signals: false});
+(function () {
+  var ev = function (n, p) { try { gtag("event", n, p || {}); } catch (e) {} };
+  window.ceTrack = ev;
+  // Form submissions to GoHighLevel → "generate_lead" with the form type only (de-duplicated: the site may retry the same post)
+  var seen = {}, f = window.fetch;
+  if (f) window.fetch = function (url, opt) {
+    try {
+      if (String(url).indexOf("leadconnectorhq.com/hooks/") > -1 && opt && opt.body) {
+        var b = opt.body, t = "", id = "";
+        if (typeof b === "string") { var j = JSON.parse(b); t = j.formType; id = j.submissionId || ""; }
+        else if (b instanceof URLSearchParams) { t = b.get("formType"); id = b.get("submissionId") || ""; }
+        var k = (t || "form") + "|" + id;
+        if (!seen[k] || Date.now() - seen[k] > 10000) { seen[k] = Date.now(); ev("generate_lead", {form_type: t || "form", page_path: location.pathname}); }
+      }
+    } catch (e) {}
+    return f.apply(this, arguments);
+  };
+  // Calls, bookings, portal and application links
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("tel:") === 0) ev("phone_call_click", {phone_line: h.replace(/\D/g, "").slice(-4) === "3406" ? "Capital Concierge AI" : "Customer Care", page_path: location.pathname});
+    else if (/^\/book(\/|$|\?|#)/.test(h)) ev("booking_click", {page_path: location.pathname});
+    else if (/^\/my(\/|$|\?|#)/.test(h)) ev("portal_click", {page_path: location.pathname});
+    else if (h.indexOf("my1003app.com") > -1) ev("start_1003_click", {page_path: location.pathname});
+  }, true);
+})();
+</script>
 </head>
 <body>
 <header class="hdr"><div class="in">
@@ -545,6 +580,7 @@ function setNextLabel() {
 
 function show(k, focus = true) {
   cur = k;
+  if (window.ceTrack && k !== "preview") window.ceTrack(k === "done" ? "preapproval_complete" : "preapproval_step", {step: k, goal: path() || ""});
   Object.entries(steps).forEach(([n, s]) => s.hidden = n !== k);
   back.style.visibility = k === "goal" ? "hidden" : "visible";
   navBar.hidden = k === "done" || k === "preview";
@@ -668,6 +704,7 @@ async function submit() {
     : "A licensed loan officer will review it and contact you within one business day.")
     + " You'll also get an email with your request summary and a link to book a free call.";
   try { sessionStorage.setItem("ce-preapp", "1"); sessionStorage.setItem("ce-prefill", JSON.stringify({fn: (data().firstName || ""), ln: (data().lastName || ""), em: (data().email || ""), ph: (data().phone || "")})); } catch (_) {}
+  if (window.ceTrack) window.ceTrack("preapproval_submitted", {goal: p});
   if (!INQUIRY_ONLY.includes(p) && p !== "NotSure") { location.href = UNITED1_APP_URL; return; }
   show("done");
 }
@@ -706,6 +743,7 @@ let handoff = false;
 const youDone = () => { const d = data(); return !!(d.firstName && d.lastName && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || "") && (d.phone || "").replace(/\D/g, "").length >= 10); };
 async function goToUnited1() {
   const a = document.getElementById("u1Link"); if (a.dataset.busy) return; a.dataset.busy = "1"; next.disabled = true;
+  if (window.ceTrack) window.ceTrack("start_1003_click", {from_step: cur, goal: path() || ""});
   if (!submissionId) submissionId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const d = data(); d.skippedToApplication = "Yes";           // send what they've answered so far, with their name, then hand off
   try { await Promise.race([ceSend(SUBMIT_URL, d), new Promise((r) => setTimeout(r, 2500))]); } catch (_) {}

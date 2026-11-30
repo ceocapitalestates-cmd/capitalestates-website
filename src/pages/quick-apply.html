@@ -545,6 +545,7 @@ function setNextLabel() {
 
 function show(k, focus = true) {
   cur = k;
+  if (window.ceTrack && k !== "preview") window.ceTrack(k === "done" ? "preapproval_complete" : "preapproval_step", {step: k, goal: path() || ""});
   Object.entries(steps).forEach(([n, s]) => s.hidden = n !== k);
   back.style.visibility = k === "goal" ? "hidden" : "visible";
   navBar.hidden = k === "done" || k === "preview";
@@ -668,6 +669,7 @@ async function submit() {
     : "A licensed loan officer will review it and contact you within one business day.")
     + " You'll also get an email with your request summary and a link to book a free call.";
   try { sessionStorage.setItem("ce-preapp", "1"); sessionStorage.setItem("ce-prefill", JSON.stringify({fn: (data().firstName || ""), ln: (data().lastName || ""), em: (data().email || ""), ph: (data().phone || "")})); } catch (_) {}
+  if (window.ceTrack) window.ceTrack("preapproval_submitted", {goal: p});
   if (!INQUIRY_ONLY.includes(p) && p !== "NotSure") { location.href = UNITED1_APP_URL; return; }
   show("done");
 }
@@ -706,6 +708,7 @@ let handoff = false;
 const youDone = () => { const d = data(); return !!(d.firstName && d.lastName && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || "") && (d.phone || "").replace(/\D/g, "").length >= 10); };
 async function goToUnited1() {
   const a = document.getElementById("u1Link"); if (a.dataset.busy) return; a.dataset.busy = "1"; next.disabled = true;
+  if (window.ceTrack) window.ceTrack("start_1003_click", {from_step: cur, goal: path() || ""});
   if (!submissionId) submissionId = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
   const d = data(); d.skippedToApplication = "Yes";           // send what they've answered so far, with their name, then hand off
   try { await Promise.race([ceSend(SUBMIT_URL, d), new Promise((r) => setTimeout(r, 2500))]); } catch (_) {}

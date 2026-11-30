@@ -171,6 +171,41 @@ html.intl h1{line-height:1.25}html.intl h2,html.intl h3{line-height:1.3}
 @media (prefers-reduced-motion:reduce){.go-card .spin{animation:none}}
 
 </style>
+<!-- Google Analytics 4 (G-YGJ6NT5D1P). Only page views and event names are sent: never names, emails, phones or loan details. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YGJ6NT5D1P"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "G-YGJ6NT5D1P", {allow_google_signals: false, allow_ad_personalization_signals: false});
+(function () {
+  var ev = function (n, p) { try { gtag("event", n, p || {}); } catch (e) {} };
+  window.ceTrack = ev;
+  // Form submissions to GoHighLevel → "generate_lead" with the form type only (de-duplicated: the site may retry the same post)
+  var seen = {}, f = window.fetch;
+  if (f) window.fetch = function (url, opt) {
+    try {
+      if (String(url).indexOf("leadconnectorhq.com/hooks/") > -1 && opt && opt.body) {
+        var b = opt.body, t = "", id = "";
+        if (typeof b === "string") { var j = JSON.parse(b); t = j.formType; id = j.submissionId || ""; }
+        else if (b instanceof URLSearchParams) { t = b.get("formType"); id = b.get("submissionId") || ""; }
+        var k = (t || "form") + "|" + id;
+        if (!seen[k] || Date.now() - seen[k] > 10000) { seen[k] = Date.now(); ev("generate_lead", {form_type: t || "form", page_path: location.pathname}); }
+      }
+    } catch (e) {}
+    return f.apply(this, arguments);
+  };
+  // Calls, bookings, portal and application links
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    var h = a.getAttribute("href") || "";
+    if (h.indexOf("tel:") === 0) ev("phone_call_click", {phone_line: h.replace(/\D/g, "").slice(-4) === "3406" ? "Capital Concierge AI" : "Customer Care", page_path: location.pathname});
+    else if (/^\/book(\/|$|\?|#)/.test(h)) ev("booking_click", {page_path: location.pathname});
+    else if (/^\/my(\/|$|\?|#)/.test(h)) ev("portal_click", {page_path: location.pathname});
+    else if (h.indexOf("my1003app.com") > -1) ev("start_1003_click", {page_path: location.pathname});
+  }, true);
+})();
+</script>
 </head>
 <body class="has-mbar">
 
